@@ -1,0 +1,271 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-landing-background: var(--landing-background);
+  --color-landing-foreground: var(--landing-foreground);
+  --color-landing-card-background: var(--landing-card-background);
+  --color-landing-icon-background: var(--landing-icon-background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans);
+  --font-mono: var(--font-noto-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-background: var(--card-background);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-muted-primary-foreground: var(--muted-primary-foreground);
+  --color-text-background: var(--text-background);
+  --color-white-background: var(--white-background);
+  --color-dashboard-navbar-background: var(--dashboard-navbar-background);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --white-background: oklch(100% 0.00011 271.152); /* Pure white color */
+  --dashboard-navbar-background: #f0f0f0; /* Dashboard navbar background - white */
+
+  /* Main page background and text colors */
+  --background: oklch(
+    97.315% 0.00011 271.152
+  ); /* Main body background color - white */
+  --foreground: #3a3a3a; /* Main body text color - dark gray/black */
+  --background: oklch(
+    97.315% 0.00011 271.152
+  ); /* Main body background color - white */
+  --foreground: hsl(0, 0%, 23%); /* Main body text color - dark gray/black */
+
+  /* Landing page background colors */
+  --landing-background: oklch(
+    24.67% 0.044 273.42
+  ); /* Landing page background color - white */
+  --landing-foreground: oklch(
+    1 0 0
+  ); /* Landing page text color - dark gray/black */
+  --landing-card-background: oklch(
+    39.29% 0.064 273.82
+  ); /* Landing page card background color - light gray */
+  --landing-icon-background: oklch(
+    85.72% 0.055 274.97
+  ); /* Landing page icon background color - very light gray */
+
+  /* Card component colors */
+  --card: oklch(1 0 0); /* Card background color - white */
+  --card-foreground: hsl(0, 0%, 23%); /* Card text color - dark gray/black */
+  --card-background: oklch(
+    96.996% 0.00298 264.793
+  ); /* Card background color - white */
+
+  /* Popover/dropdown component colors */
+  --popover: oklch(1 0 0); /* Popover background color - white */
+  --popover-foreground: oklch(
+    0.145 0 0
+  ); /* Popover text color - dark gray/black */
+
+  /* Primary button and element colors */
+  --primary: #5c6284; /* Primary button background - dark gray */
+  --primary-foreground: oklch(
+    0.985 0 0
+  ); /* Primary button text color - light gray/white */
+  --muted-primary-foreground: oklch(
+    34.846% 0.00004 271.152
+  ); /* Muted primary button text color - medium gray */
+
+  /* Secondary button and element colors */
+  --secondary: oklch(0.97 0 0); /* Secondary button background - light gray */
+  --secondary-foreground: #919eab; /* Secondary button text color - dark gray */
+
+  /* Muted/disabled element colors */
+  --muted: #f0f0f0; /* Muted background color - light gray */
+  --muted-foreground: #8a8a8a; /* Muted text color - medium gray */
+  /* Accent/highlight colors */
+  --accent: #5c6284; /* Accent background color - light gray */
+  --accent-foreground: #ffffff; /* Accent text color - dark gray white */
+
+  /* Error/danger colors */
+  --destructive: oklch(
+    0.577 0.245 27.325
+  ); /* Error/destructive button background - red */
+
+  /* Border and input colors */
+  --border: #ccd2d8; /* General border color - light gray */
+  --input: #ffffff; /* Input field border/background - light gray */
+  --ring: #f4f5f7; /* Focus ring color - medium gray */
+
+  /* Chart/data visualization colors */
+  --chart-1: #addbff; /* Chart color 1 - orange */
+  --chart-2: #4cb1ff; /* Chart color 2 - blue */
+  --chart-3: #3b4368; /* Chart color 3 - dark blue */
+  --chart-4: oklch(0.828 0.189 84.429); /* Chart color 4 - green */
+  --chart-5: oklch(0.769 0.188 70.08); /* Chart color 5 - yellow-green */
+  --chart-6: #ff7070; /* Chart color 6 - yellow */
+  --chart-7: #ba7900; /* Chart color 7 - red */
+  --chart-8: #ffe310; /* Chart color 8 - yellow */
+  --chart-9: #008000; /* Chart color 9 - cyan */
+
+  /* Sidebar component colors */
+  --sidebar: oklch(
+    100% 0.00011 271.152
+  ); /* Sidebar background - very light gray */
+  --sidebar-foreground: oklch(0.145 0 0); /* Sidebar text color - dark gray */
+  --sidebar-primary: oklch(
+    0.205 0 0
+  ); /* Sidebar primary elements - dark gray */
+  --sidebar-primary-foreground: oklch(
+    0.985 0 0
+  ); /* Sidebar primary text - light gray */
+  --sidebar-accent: oklch(
+    0.97 0 0
+  ); /* Sidebar accent background - light gray */
+  --sidebar-accent-foreground: oklch(
+    0.205 0 0
+  ); /* Sidebar accent text - dark gray */
+  --sidebar-border: oklch(0.922 0 0); /* Sidebar border color - light gray */
+  --sidebar-ring: oklch(0.708 0 0); /* Sidebar focus ring - medium gray */
+
+  /* text background colors */
+  --text-background: #eef4ff; /* Text area background - light gray */
+
+  /* --font-geist-sans: 'Noto Sans KR', ui-sans-serif, system-ui; */
+  --font-noto-sans: "Noto Sans KR", sans-serif;
+  /* ...keep all your other -- variables... */
+}
+
+.dark {
+  --white-background: #1a1f36; /* Pure black color */
+  --dashboard-navbar-background: #5c6284; /* Dark dashboard navbar background - dark gray */
+
+  /* Dark mode: Main page background and text colors */
+  --background: #1a1f36; /* Dark body background - very dark gray */
+  --foreground: oklch(
+    98.511% 0.00011 271.152
+  ); /* Dark body text - light gray/white */
+
+  /* Dark mode: Card component colors */
+  --card: #3b4368; /* Dark card background - dark gray */
+  --card-foreground: oklch(0.985 0 0); /* Dark card text - light gray/white */
+  --card-background: #1a1f36; /* Dark card background - medium dark gray */
+
+  /* Dark mode: Popover/dropdown component colors */
+  --popover: oklch(0.205 0 0); /* Dark popover background - dark gray */
+  --popover-foreground: oklch(
+    0.985 0 0
+  ); /* Dark popover text - light gray/white */
+
+  /* Dark mode: Primary button and element colors */
+  --primary: #5c6284; /* Dark primary background - light gray */
+  --primary-foreground: #ffffff; /* Dark primary text - dark gray */
+
+  /* Dark mode: Secondary button and element colors */
+  --secondary: oklch(
+    0.269 0 0
+  ); /* Dark secondary background - medium dark gray */
+  --secondary-foreground: oklch(
+    0.985 0 0
+  ); /* Dark secondary text - light gray/white */
+
+  /* Dark mode: Muted/disabled element colors */
+  --muted: oklch(0.269 0 0); /* Dark muted background - medium dark gray */
+  --muted-foreground: oklch(
+    0.708 0 0
+  ); /* Dark muted text - medium light gray */
+
+  /* Dark mode: Accent/highlight colors */
+  --accent: oklch(0.269 0 0); /* Dark accent background - medium dark gray */
+  --accent-foreground: oklch(
+    0.985 0 0
+  ); /* Dark accent text - light gray/white */
+
+  /* Dark mode: Error/danger colors */
+  --destructive: oklch(
+    0.704 0.191 22.216
+  ); /* Dark destructive background - red */
+
+  /* Dark mode: Border and input colors */
+  --border: #ffffff; /* Dark border - transparent white */
+  --input: #1a1f36; /* Dark input border/background - semi-transparent white */
+  --ring: oklch(0.556 0 0); /* Dark focus ring - medium gray */
+
+  /* Dark mode: Chart/data visualization colors */
+  --chart-1: oklch(0.488 0.243 264.376); /* Dark chart color 1 - purple */
+  --chart-2: oklch(0.696 0.17 162.48); /* Dark chart color 2 - teal */
+  --chart-3: oklch(0.769 0.188 70.08); /* Dark chart color 3 - yellow-green */
+  --chart-4: oklch(0.627 0.265 303.9); /* Dark chart color 4 - magenta */
+  --chart-5: oklch(0.645 0.246 16.439); /* Dark chart color 5 - orange-red */
+  --chart-6: #ff7070; /* Chart color 6 - yellow */
+  --chart-7: #ba7900; /* Chart color 7 - red */
+  --chart-8: #ffe310; /* Chart color 8 - yellow */
+  --chart-9: #008000; /* Chart color 9 - cyan */
+
+  /* Dark mode: Sidebar component colors */
+  --sidebar: #3b4368; /* Dark sidebar background - dark gray */
+  --sidebar-foreground: oklch(
+    0.985 0 0
+  ); /* Dark sidebar text - light gray/white */
+  --sidebar-primary: oklch(
+    0.488 0.243 264.376
+  ); /* Dark sidebar primary - purple */
+  --sidebar-primary-foreground: oklch(
+    0.985 0 0
+  ); /* Dark sidebar primary text - light gray/white */
+  --sidebar-accent: oklch(
+    0.269 0 0
+  ); /* Dark sidebar accent background - medium dark gray */
+  --sidebar-accent-foreground: oklch(
+    0.985 0 0
+  ); /* Dark sidebar accent text - light gray/white */
+  --sidebar-border: oklch(
+    1 0 0 / 10%
+  ); /* Dark sidebar border - transparent white */
+  --sidebar-ring: oklch(0.556 0 0); /* Dark sidebar focus ring - medium gray */
+
+  /* text background colors */
+  --text-background: oklch(1 0 0 / 10%); /* Text area background - light gray */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans; /* Apply main background and text colors to body */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
